@@ -108,8 +108,8 @@ const teamMembers = [
 ];
 
 const ABOUT_VIDEOS = [
-  'public/videos/Circle_Frame1.mp4',
-  'public/videos/Footer.mp4',
+  '/videos/Circle_Frame1.mp4',
+  '/videos/Footer.mp4',
 ];
 
 const VISIBLE_COUNT = 3;

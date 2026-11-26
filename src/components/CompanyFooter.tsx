@@ -30,7 +30,7 @@ const ArrowIcon = () => (
 );
 
 
-const FOOTER_VIDEO = 'public/videos/Footer.mp4';
+const FOOTER_VIDEO = '/videos/Footer.mp4';
 
 const CompanyFooter: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -483,7 +483,7 @@ const CompanyFooter: React.FC = () => {
         {/* Important Links */}
         <div className="mt-6  border-t border-white/8 flex justify-center py-4">
           <p className="text-[11px] sm:text-xs leading-relaxed">
-            <span className="font-semibold text-white">Important Links: </span>
+            <span className="font-semibold text-white">Important Links: </span>&nbsp;
             {IMPORTANT_LINKS.map((link, idx) => (
               <React.Fragment key={link.label}>
                 <a

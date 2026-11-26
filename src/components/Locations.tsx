@@ -15,21 +15,21 @@ const locations: Location[] = [
     role: 'Headquarters',
     desc: 'The maximum city — where conviction meets velocity.',
     coords: '19.0760° N, 72.8777° E',
-    img: 'public/images/Mumbai.png',
+    img: '/images/Mumbai.png',
   },
   {
     city: 'Delhi',
     role: 'Partner Desk',
     desc: 'Where Capital Flows Meet Intelligent Strategies.',
     coords: '28.7041° N, 77.1025° E',
-    img: 'public/images/Delhi.png',
+    img: '/images/Delhi.png',
   },
   {
     city: 'Kolkata',
     role: 'Partner Desk',
     desc: 'Where heritage meets modern market opportunities.',
     coords: '22.5726° N, 88.3639° E',
-    img: 'public/images/victoria.png',
+    img: '/images/victoria.png',
   } 
 ];
 

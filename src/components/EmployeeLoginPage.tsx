@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { alphaMatrix1, Nature1, Nature2, Nature3 } from '../assets/index';
 import { requestLoginOtpAPI, validateLoginOtpAPI } from '../api/apiCalls';
 import ShapeGrid from './ui/ShapeGrid';
-import RiskDisclosureModal from './modal/RiskDisclosureModal';
+import RiskDisclosureModal, { hasAcknowledgedDisclosure } from './modal/RiskDisclosureModal';
 
 type LoginMode = 'email' | 'phone';
 
@@ -74,14 +74,10 @@ const EmployeeLoginPage: React.FC = () => {
   const [otp, setOtp] = useState('');
   const [otpError, setOtpError] = useState('');
 
-  const [showDisclosure, setShowDisclosure] = useState(() => {
-  return sessionStorage.getItem('fnoDisclosureAck') !== 'true';
-});
-
-const handleAcknowledgeDisclosure = () => {
-  sessionStorage.setItem('fnoDisclosureAck', 'true');
-  setShowDisclosure(false);
-};
+  // The disclosure is shown on the homepage after the splash screen.
+  // This is only a fallback for visitors who open /login directly
+  // without having acknowledged it in this session.
+  const [showDisclosure, setShowDisclosure] = useState(() => !hasAcknowledgedDisclosure());
 
   // Redirect if already logged in
   useEffect(() => {
@@ -197,7 +193,7 @@ const handleAcknowledgeDisclosure = () => {
   return (
     <>
     <AnimatePresence>
-      {showDisclosure && <RiskDisclosureModal onAcknowledge={handleAcknowledgeDisclosure} />}
+      {showDisclosure && <RiskDisclosureModal ctaLabel="Proceed to Login →" onAcknowledge={() => setShowDisclosure(false)} />}
     </AnimatePresence>
     <main className="relative min-h-svh overflow-x-hidden bg-[#060608] text-white selection:bg-brand-saffron selection:text-white">
       <div className="absolute inset-0 z-100">

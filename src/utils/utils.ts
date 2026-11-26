@@ -17,6 +17,7 @@ export const regulatoryLinks = [
 
 export const IMPORTANT_LINKS = [
   // { label: 'Advisory for Investors', href: 'https://www.sebi.gov.in/sebi_data/commondocs/aug-2021/InvestorAdvisory_p.pdf' },
+  { label: 'SEBI Investor', href: 'https://investor.sebi.gov.in' },
   { label: 'SCORES', href: 'https://scores.sebi.gov.in' },
   { label: 'NSE Circulars', href: 'https://www.nseindia.com/resources/exchange-communication-circulars' },
   { label: 'BSE Circulars', href: 'https://www.bseindia.com/static/about/circular.aspx' },

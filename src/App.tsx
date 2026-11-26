@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { motion, Variants } from 'framer-motion';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { AnimatePresence, motion, Variants } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
@@ -8,6 +8,7 @@ import StructuredData from './components/StructuredData';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import SplashScreen from './components/SplashScreen';
+import RiskDisclosureModal, { hasAcknowledgedDisclosure } from './components/modal/RiskDisclosureModal';
 import EmployeeLoginPage from './components/EmployeeLoginPage';
 import DashboardPage from './components/DashboardPage';
 import WhatWeDo from './components/WhatWeDo';
@@ -65,6 +66,19 @@ function LandingPage() {
     const hasScrollTo = window.location.search.includes('scrollTo=');
     return !hasSeen && !hasScrollTo;
   });
+
+  // SEBI disclosure: shown once per session, right after the splash finishes
+  // (or immediately if the splash is skipped).
+  const [showDisclosure, setShowDisclosure] = useState(
+    () => !showSplash && !hasAcknowledgedDisclosure()
+  );
+
+  // Stable callback so the splash GSAP timeline is never restarted by re-renders
+  const handleSplashComplete = useCallback(() => {
+    sessionStorage.setItem('alphaMatrixSplashSeen', 'true');
+    setShowSplash(false);
+    if (!hasAcknowledgedDisclosure()) setShowDisclosure(true);
+  }, []);
 
   useEffect(() => {
     if (!showSplash && !sessionStorage.getItem('alphaMatrixSplashSeen')) {
@@ -197,13 +211,14 @@ function LandingPage() {
   return (
     <div className="min-h-screen text-white font-sans selection:bg-brand-saffron selection:text-white">
       {showSplash && (
-        <SplashScreen
-          onComplete={() => {
-            sessionStorage.setItem('alphaMatrixSplashSeen', 'true');
-            setShowSplash(false);
-          }}
-        />
+        <SplashScreen onComplete={handleSplashComplete} />
       )}
+
+      <AnimatePresence>
+        {showDisclosure && (
+          <RiskDisclosureModal onAcknowledge={() => setShowDisclosure(false)} />
+        )}
+      </AnimatePresence>
 
       {/* Navbar is always visible — no scroll trigger */}
       <Navbar

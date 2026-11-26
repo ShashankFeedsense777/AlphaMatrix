@@ -50,9 +50,9 @@ const CARDS: CardConfig[] = [
   },
 ];
 
-const VIDEO_RES_SRC = 'public/videos/Research_people.mp4';
-const VIDEO_TRD_SRC = 'public/videos/Research_people.mp4';
-const VIDEO_TEC_SRC = 'public/videos/Research_people.mp4';
+const VIDEO_RES_SRC = '/videos/Research_people.mp4';
+const VIDEO_TRD_SRC = '/videos/Research_people.mp4';
+const VIDEO_TEC_SRC = '/videos/Research_people.mp4';
 
 const ConnectWithUs: React.FC = () => {
   const [active, setActive] = useState<CardId | null>(null);

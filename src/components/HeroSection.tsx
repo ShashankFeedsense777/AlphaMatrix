@@ -4,13 +4,13 @@ import SectionReveal, { fadeIn, staggerContainer, fadeUp } from './SectionReveal
 import { getCachedVideoUrl } from '../utils/videoCache';
 
 const heroVideos = [
-  'public/videos/Frame1.mp4',
-  'public/videos/Frame2.mp4',
-  'public/videos/Frame3.mp4',
-  'public/videos/Frame4.mp4',
-  'public/videos/Frame5.mp4',
-  'public/videos/Frame6.mp4',
-  'public/videos/Frame7.mp4',
+  '/videos/Frame1.mp4',
+  '/videos/Frame2.mp4',
+  '/videos/Frame3.mp4',
+  '/videos/Frame4.mp4',
+  '/videos/Frame5.mp4',
+  '/videos/Frame6.mp4',
+  '/videos/Frame7.mp4',
 ];
 
 const HeroSection: React.FC = () => {
@@ -109,7 +109,6 @@ const HeroSection: React.FC = () => {
           variants={fadeUp}
           className="mt-5 sm:mt-8 text-[clamp(1.5rem,6vw,4rem)] text-gray-300 font-light leading-tight"
         >
-          <span className="text-white font-semibold">AlphaMatrix</span>
           <br/>
           We are building the{' '}
           <br/>
@@ -120,8 +119,7 @@ const HeroSection: React.FC = () => {
           variants={fadeUp}
           className="text-[clamp(2.25rem,8vw,4.5rem)] font-extrabold text-white leading-[1.05]"
         >
-          Quintessential{' '}
-          <span className="text-brand-saffron">AlphaMatrix</span>{' '}AI ready
+          Quintessential{' '}AI ready
           <br/>
           <strong className="text-brand-saffron block mt-2">Humanoid Quant Firm</strong>
         </motion.p>

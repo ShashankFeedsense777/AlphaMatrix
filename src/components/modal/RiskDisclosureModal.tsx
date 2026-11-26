@@ -1,25 +1,50 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { AlertTriangle, ShieldAlert } from 'lucide-react';
 
+export const DISCLOSURE_ACK_KEY = 'fnoDisclosureAck';
+
+export const hasAcknowledgedDisclosure = () =>
+  typeof window !== 'undefined' && sessionStorage.getItem(DISCLOSURE_ACK_KEY) === 'true';
+
 type RiskDisclosureModalProps = {
   onAcknowledge: () => void;
+  ctaLabel?: string;
 };
 
-const RiskDisclosureModal: React.FC<RiskDisclosureModalProps> = ({ onAcknowledge }) => {
+const RiskDisclosureModal: React.FC<RiskDisclosureModalProps> = ({
+  onAcknowledge,
+  ctaLabel = 'Continue to Website →',
+}) => {
   const [checked, setChecked] = useState(false);
+
+  // Lock background scroll while the disclosure is open
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, []);
+
+  const handleAcknowledge = () => {
+    sessionStorage.setItem(DISCLOSURE_ACK_KEY, 'true');
+    onAcknowledge();
+  };
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
+      exit={{ opacity: 0, transition: { duration: 0.35, ease: 'easeOut' } }}
+      transition={{ duration: 0.45, ease: 'easeOut' }}
       className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-md px-3 py-6 sm:px-6"
     >
       <motion.div
         initial={{ opacity: 0, y: 24, scale: 0.97 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        exit={{ opacity: 0, y: 16, scale: 0.98 }}
+        transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         className="flex w-full max-w-2xl min-h-[55vh] max-h-[88vh] flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-red-400/20 bg-[#0b0b0e] shadow-2xl"
       >
         {/* Header */}
@@ -85,10 +110,10 @@ const RiskDisclosureModal: React.FC<RiskDisclosureModalProps> = ({ onAcknowledge
           <button
             type="button"
             disabled={!checked}
-            onClick={onAcknowledge}
+            onClick={handleAcknowledge}
             className="w-full rounded-xl bg-brand-saffron py-3.5 text-[11px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-orange-500 disabled:cursor-not-allowed disabled:opacity-30"
           >
-            Proceed to Login →
+            {ctaLabel}
           </button>
         </div>
       </motion.div>
